@@ -512,7 +512,7 @@ This project is my attempt to bridge those two worlds — applying rigorous data
 
 📂 **Project Structure**
 ```
-clinical-trials-analysis/
+Clinical_Trials_Analysis/
 │
 ├── notebooks/
 │    ├── 01_data_acquisition_and_eda.ipynb      # Data pipeline + exploratory analysis
