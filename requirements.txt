@@ -1,0 +1,15 @@
+pandas
+numpy
+datasets
+tqdm
+matplotlib
+seaborn
+plotly
+wordcloud
+nltk
+scikit-learn
+xgboost
+shap
+transformers
+sentence-transformers
+torch
