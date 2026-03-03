@@ -2,7 +2,7 @@
 -- Clinical Trials: SQL Analytics — Standalone Query Library
 -- =============================================================================
 -- Author  : Nadia Rozman
--- Date    : February 2026
+-- Date    : March 2026
 -- Database: SQLite (clinical_trials.db)
 -- Tables  : trials, sponsors
 --
