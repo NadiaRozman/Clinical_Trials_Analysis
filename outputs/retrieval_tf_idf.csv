@@ -1,0 +1,51 @@
+nct_id,brief_title,phase,overall_status,condition_match,narrow_condition_match,similarity,rank,method
+NCT05363761,Arterial Ablation for the Treatment of Type 2 Diabetes Mellitus and Its Comorbidities,Phase 1,Recruiting,True,False,0.32341851847647174,1,TF-IDF
+NCT05343767,Investigate the Efficacy and Safety of Low-Glu in Patients Newly Diagnosed With Type II Diabetes Mellitus,Not applicable,Completed,True,False,0.30753851604218563,2,TF-IDF
+NCT05324462,Glycaemic Control and Other Clinical Parameters in Adult Type 2 Diabetes Patients on Basal Insulin Initiating Treatment With IDegLira in Routine Clinical Practice in Colombia,Not specified,Completed,True,False,0.2912455826097604,3,TF-IDF
+NCT05369065,Ablation of Arteries for the Treatment of Type 2 Diabetes Mellitus and Its Comorbidities,Phase 1,Recruiting,True,False,0.28233958878083204,4,TF-IDF
+NCT05366868,Durable Effect of Imeglimin on the Glycemic Control in Patients With Type 2 Diabetes Mellitus,Phase 4,Recruiting,True,False,0.2660281651008936,5,TF-IDF
+NCT05359432,Comparison of Empaglifozin and Vildagliptin in Type 2 Diabetes Mellitus,Phase 4,Completed,True,True,0.2561449446928117,6,TF-IDF
+NCT05323162,Encapsulated Faecal Microbiota Transplantation to Preserve Residual Beta Cell Function in Type 1 Diabetes Mellitus,Not applicable,Recruiting,False,False,0.24006128634220425,7,TF-IDF
+NCT05318326,"A Randomized, Double-blind, Placebo-controlled, Multicenter Clinical Trial to Evaluate the Clinical Efficacy and Safety of Yogliptin Tablets",Phase 3,Recruiting,True,True,0.23988204018562517,8,TF-IDF
+NCT05364476,Development and Exploration of the Effectiveness and Feasbility of a Digital Intervention for Type 2 Diabetes Mellitus,Not applicable,Completed,True,False,0.2345022070503668,9,TF-IDF
+NCT05351190,Community Glucose Monitoring Project,Not applicable,Enrolling by invitation,True,True,0.23200176843894887,10,TF-IDF
+NCT05348551,Overview of Telemedicine in Children With Type 1 Diabetes,Not specified,Not yet recruiting,False,False,0.22829701434447935,11,TF-IDF
+NCT05355285,Type 1 Diabetes and Depression: Role of Brain Glutamate,Not applicable,Completed,False,False,0.22577324496716944,12,TF-IDF
+NCT05315037,Resistance Training in Type 1 Diabetes Mellitus,Not applicable,Not yet recruiting,False,False,0.2227778283250079,13,TF-IDF
+NCT05365152,The Effect of Meal Replacement on the Time to Reach the Blood Glucose Target in Patients With Type 2 Diabetes Mellitus,Not applicable,Recruiting,False,False,0.22137218207621617,14,TF-IDF
+NCT05317585,Continuous Glucose Monitor Use in Pregnancy,Not applicable,Not yet recruiting,True,True,0.2147029583867055,15,TF-IDF
+NCT05326204,1 Versus 2 Hours Post Meal Glucose Monitoring in Gestational Diabetes on Treatment,Not specified,Recruiting,False,False,0.21131232576522255,16,TF-IDF
+NCT05348122,A Study of TG103 Injection in Type 2 Diabetes Subjects,Phase 2,Not yet recruiting,True,True,0.20197473395500715,17,TF-IDF
+NCT05370703,"A Clinical Study to Evaluate the Effect of Mobile Applications ""My A:Care"" and ""Smart Coach"" on the Lipid-lowering Treatment Adherence of Subjects With Dyslipidemia in Thailand",Not specified,Completed,False,False,0.1977702506167319,18,TF-IDF
+NCT05348863,SPARK- a Digital Platform to Improve Self-management of Gestational Diabetes,Not applicable,Recruiting,False,False,0.19701763232488975,19,TF-IDF
+NCT05322213,THC Effects on Glucose in Type 2 Diabetes,Phase 1,Not yet recruiting,True,True,0.19427705848771684,20,TF-IDF
+NCT05347836,Monocyte Soluble Activation Markers sCD14 and sCD163 in Children With Type 1 Diabetes Mellitus,Not specified,Not yet recruiting,False,False,0.1937143070708447,21,TF-IDF
+NCT05353686,A Trial Investigating the Effect of 4 Weeks Dosing of XEN-D0501 on Blood Glucose Reduction in Patients With Diabetes,Phase 2,Completed,True,False,0.19352102288322096,22,TF-IDF
+NCT05365529,Time-Restricted Eating for Type II Diabetes: TRE-T2D,Not applicable,Recruiting,True,False,0.19319153739531178,23,TF-IDF
+NCT05319496,isCGM With Education and Feedback for Non-Insulin Dependent Type 2 Diabetes,Not applicable,Recruiting,True,False,0.19212192956854285,24,TF-IDF
+NCT05327595,A Study of LY3549492 in Participants With Type 2 Diabetes Mellitus (T2DM),Phase 1,Recruiting,True,False,0.19091138589320486,25,TF-IDF
+NCT05372666,Glycaemic Index of Fibre-rich Flours in Healthy Volunteers,Not applicable,Completed,False,False,0.18624570494383358,26,TF-IDF
+NCT05370612,AT GOAL: Adopting Technology for Glucose Optimization and Lifestyle in Pregnancy,Not applicable,Recruiting,True,False,0.18377296525724413,27,TF-IDF
+NCT05336929,Roy Adaptation Model in People With Type 1 Diabetes,Not applicable,Completed,False,False,0.18109802474379688,28,TF-IDF
+NCT05336032,Ethnic Variability in Glycemic and Hunger Satiety Response to Rice in Overweight Adults,Not applicable,Recruiting,False,False,0.18106979526561745,29,TF-IDF
+NCT05333822,Effects of Bashan on Glucose in Type 2 Diabetes Patients and Its Related Mechanisms,Not applicable,"Active, not recruiting",True,True,0.17584767482781552,30,TF-IDF
+NCT05317455,Regulation of Brain Glucose Metabolism in Type 1 Diabetes,Early Phase 1,Not yet recruiting,False,False,0.17504281929150212,31,TF-IDF
+NCT05370560,Plasma Transthyretin Levels and Risk of Type 2 Diabetes Mellitus and Impaired Glucose Regulation,Not specified,Completed,True,True,0.1727650095315597,32,TF-IDF
+NCT05337826,The REST Study for CGM Use in Older Adults With Insulin-treated Diabetes,Not applicable,Recruiting,False,False,0.1678135360271163,33,TF-IDF
+NCT05369871,Evaluation of a Closed-loop System for the Treatment of Type 2 Diabetes at Home (DT2_2),Not applicable,Completed,True,False,0.16609439598786901,34,TF-IDF
+NCT05360147,Liraglutide Improve Cognitive Function in Patients With Type 2 Diabetes Mellitus,Phase 3,Completed,True,True,0.1644787384963319,35,TF-IDF
+NCT05315973,Personalized Fingertip Glucose Measurement With a Touch Sensor,Not applicable,Not yet recruiting,False,False,0.16063739649649522,36,TF-IDF
+NCT05352022,Lowering Food Insecurity and Improving Diabetes With Financial Incentives,Not applicable,Recruiting,True,False,0.16017009183626346,37,TF-IDF
+NCT05352633,Effects of Intensive Systolic Blood Pressure Lowering Treatment on Out-of-office Blood Pressure - an Ancillary Study to Effects of Intensive Systolic Blood Pressure Lowering Treatment in Reducing RIsk of Vascular evenTs (ESPRIT) Study,Not applicable,Not yet recruiting,False,False,0.15830820894888803,38,TF-IDF
+NCT05346614,"Digital, Blended Lifestyle Intervention for Type 2 Diabetes Remission",Not applicable,Not yet recruiting,True,False,0.1538852077956533,39,TF-IDF
+NCT05333835,A Trial Comparing the Efficacy and Safety of HR17031 Injection to INS068 Injection and to SHR20004 Injection in Patients With Type 2 Diabetes,Phase 2,"Active, not recruiting",True,True,0.15238397459281214,40,TF-IDF
+NCT05324488,Diabetes Registry Graz for Biomarker Research,Not specified,Recruiting,True,True,0.14454088350896613,41,TF-IDF
+NCT05367622,Blood Glucose Monitoring on Behavior Change in Type 2 Diabetes,Not applicable,Enrolling by invitation,True,True,0.14323343369792352,42,TF-IDF
+NCT05348499,Impact of Hybrid Closed Loop Systems in People With Type I Diabetes,Not specified,Recruiting,False,False,0.14184561539135876,43,TF-IDF
+NCT05375630,Vitamin K2 and Muscle Weakness in Type 2 Diabetes,Not applicable,Recruiting,True,False,0.13801061609065288,44,TF-IDF
+NCT05331339,Real-life Efficacy of Insulia® Tool in Patients Living With Type 2 Diabetes Treated With Basal Insulin Therapy as Part of a National Telemedicine Program (ETAPES),Not specified,Completed,True,True,0.1351322296066501,45,TF-IDF
+NCT05362903,A Non-interventional Implementation Study to Evaluate Treatment With Inclisiran (Leqvio®) and Other Lipid Lowering Treatments in a Real-world Setting,Not specified,Recruiting,False,False,0.13339313344963116,46,TF-IDF
+NCT05345327,SGLT2 Inhibitors As First Line Therapy to Prevent Renal Decline in Type 2 Diabetes,Phase 3,Recruiting,True,True,0.13199652650787408,47,TF-IDF
+NCT05314036,The Wellness Transformation Network Pilot Study,Not applicable,Completed,False,False,0.12890264419131392,48,TF-IDF
+NCT05357534,Perception of Blood Sugar Variations During Physical Activity in Healthy Subjects and Type 1 Diabetes Patients,Not applicable,Not yet recruiting,False,False,0.1263459405358437,49,TF-IDF
+NCT05362058,A Study of Insulin Efsitora Alfa (LY3209590) Compared to Degludec in Adults With Type 2 Diabetes Who Are Starting Basal Insulin for the First Time,Phase 3,"Active, not recruiting",True,True,0.1255428489155524,50,TF-IDF

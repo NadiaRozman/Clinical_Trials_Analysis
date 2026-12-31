@@ -1,0 +1,19 @@
+{
+  "source": "chemNLP/clinical-trials-v2",
+  "revision": "994544379ef88fcd1e9cd775c3f66dfbb13f67fe",
+  "shard": "data/train-00000-of-00026.parquet",
+  "shard_sha256": "5e8e16121414cec90215540d2a1a737607315791a815245c4efbed1dbb5f872c",
+  "selection": "first 5000 rows of first train shard in source order",
+  "source_records": 5000,
+  "unique_trials": 5000,
+  "invalid_records": 0,
+  "duplicate_ids": 0,
+  "first_nct_id": "NCT05311293",
+  "trial_country_pairs": 5738,
+  "trial_condition_pairs": 9425,
+  "facility_entries": 18310,
+  "snapshot_dates": [
+    "2023-09-20"
+  ],
+  "nct_id_sha256": "3f52018b66a263a093309a8c6e1405bc27bd8e9bd2a996db6e478f66e9b17523"
+}

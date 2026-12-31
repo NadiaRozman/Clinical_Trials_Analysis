@@ -1,0 +1,7 @@
+study_type,enrollment_type,records,median_enrollment,mean_enrollment,max_enrollment
+Interventional,Anticipated,2553,70.0,304.8,90000.0
+Interventional,Actual,1132,51.0,829.6,726199.0
+Observational,Anticipated,723,150.0,4085.1,1000000.0
+Observational,Actual,348,106.0,29598.4,5341584.0
+Observational [Patient Registry],Anticipated,136,300.0,10135.0,1000000.0
+Observational [Patient Registry],Actual,33,100.0,23717.5,757585.0

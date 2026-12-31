@@ -1,0 +1,51 @@
+nct_id,brief_title,phase,overall_status,condition_match,narrow_condition_match,similarity,rank,method
+NCT05365152,The Effect of Meal Replacement on the Time to Reach the Blood Glucose Target in Patients With Type 2 Diabetes Mellitus,Not applicable,Recruiting,False,False,0.69751257,1,MiniLM
+NCT05333822,Effects of Bashan on Glucose in Type 2 Diabetes Patients and Its Related Mechanisms,Not applicable,"Active, not recruiting",True,True,0.68200684,2,MiniLM
+NCT05346614,"Digital, Blended Lifestyle Intervention for Type 2 Diabetes Remission",Not applicable,Not yet recruiting,True,False,0.65323013,3,MiniLM
+NCT05369871,Evaluation of a Closed-loop System for the Treatment of Type 2 Diabetes at Home (DT2_2),Not applicable,Completed,True,False,0.63489324,4,MiniLM
+NCT05324462,Glycaemic Control and Other Clinical Parameters in Adult Type 2 Diabetes Patients on Basal Insulin Initiating Treatment With IDegLira in Routine Clinical Practice in Colombia,Not specified,Completed,True,False,0.6342362,5,MiniLM
+NCT05331469,Difference of Basal Insulin Titration Method in Reducing HbA1c Among Type 2 Diabetes Mellitus (T2DM) Patients.,Phase 4,Recruiting,False,False,0.63247633,6,MiniLM
+NCT05326490,Study to Evaluate the Efficacy and Safety of PB-201 in Type 2 Diabetic Mellitus Patients With Poor Glycemic Control Via Metformin Hydrochloride Monotherapy,Phase 3,Not yet recruiting,True,True,0.63064814,7,MiniLM
+NCT05330247,Cut Down on Carbohydrate in the Dietary Therapy of Type 2 Diabetes - The Meal Box Study,Not applicable,Enrolling by invitation,True,False,0.62439036,8,MiniLM
+NCT05351190,Community Glucose Monitoring Project,Not applicable,Enrolling by invitation,True,True,0.62046146,9,MiniLM
+NCT05343767,Investigate the Efficacy and Safety of Low-Glu in Patients Newly Diagnosed With Type II Diabetes Mellitus,Not applicable,Completed,True,False,0.6026221,10,MiniLM
+NCT05319496,isCGM With Education and Feedback for Non-Insulin Dependent Type 2 Diabetes,Not applicable,Recruiting,True,False,0.5764539,11,MiniLM
+NCT05372471,Efficacy of the Digital Platform for Diabetes Care Compared to Usual Care in Patients Diagnosed With Type 2 Diabetes.,Not applicable,Completed,True,True,0.5756113,12,MiniLM
+NCT05345327,SGLT2 Inhibitors As First Line Therapy to Prevent Renal Decline in Type 2 Diabetes,Phase 3,Recruiting,True,True,0.56576675,13,MiniLM
+NCT05367622,Blood Glucose Monitoring on Behavior Change in Type 2 Diabetes,Not applicable,Enrolling by invitation,True,True,0.56436235,14,MiniLM
+NCT05362058,A Study of Insulin Efsitora Alfa (LY3209590) Compared to Degludec in Adults With Type 2 Diabetes Who Are Starting Basal Insulin for the First Time,Phase 3,"Active, not recruiting",True,True,0.5617354,15,MiniLM
+NCT05333718,Characterization of Type 2 Diabetes Subgroups at Diagnosis: a Necessary Step Towards Precision Medicine in Diabetes.,Not specified,Recruiting,True,True,0.5610669,16,MiniLM
+NCT05325710,Assessment of Personalized Follow-up in Prevention of Type 2 Diabetes,Not applicable,Recruiting,True,False,0.5531877,17,MiniLM
+NCT05322200,The POST-ACS Study,Phase 4,Recruiting,False,False,0.54824305,18,MiniLM
+NCT05366868,Durable Effect of Imeglimin on the Glycemic Control in Patients With Type 2 Diabetes Mellitus,Phase 4,Recruiting,True,False,0.5463715,19,MiniLM
+NCT05317429,Glycaemic Responses to Carbohydrate-rich Meals (GlyCarb),Not applicable,Enrolling by invitation,False,False,0.54402894,20,MiniLM
+NCT05370560,Plasma Transthyretin Levels and Risk of Type 2 Diabetes Mellitus and Impaired Glucose Regulation,Not specified,Completed,True,True,0.5434978,21,MiniLM
+NCT05365529,Time-Restricted Eating for Type II Diabetes: TRE-T2D,Not applicable,Recruiting,True,False,0.5386634,22,MiniLM
+NCT05335863,Glycemic Index Evaluation of a Hypercaloric/High-protein Nutritional Supplement in Healthy Adults,Not applicable,Completed,False,False,0.53681654,23,MiniLM
+NCT05317845,An International Chart Review and Survey for the Prevalence and Clinical Management of Atherosclerotic Cardiovascular Diseases in Patients With Type 2 Diabetes Across Countries in the Middle East and Africa,Not specified,Completed,True,False,0.53625333,24,MiniLM
+NCT05375695,Feasibility of Time-Restricted Eating in the Treatment of Type 2 Diabetes,Not applicable,Completed,True,True,0.53493404,25,MiniLM
+NCT05353686,A Trial Investigating the Effect of 4 Weeks Dosing of XEN-D0501 on Blood Glucose Reduction in Patients With Diabetes,Phase 2,Completed,True,False,0.53050435,26,MiniLM
+NCT05333159,The Efficacy of SGLT-2 Inhibitor in Patients With CAD and DM Undergoing PCI.,Not specified,Recruiting,False,False,0.53045946,27,MiniLM
+NCT05373212,A Trial Investigating the Dose Linearity and Safety of BC Combo THDB0207 in Subjects With Type 2 Diabetes,Phase 1,Completed,True,True,0.5240793,28,MiniLM
+NCT05359796,Clinical Characteristics of People With Long-term Type 1 Diabetes,Not specified,Recruiting,False,False,0.52398336,29,MiniLM
+NCT05355090,Daily Protein Pacing Effects on HbA1c in Type 2 Diabetics,Not applicable,"Active, not recruiting",True,True,0.5226506,30,MiniLM
+NCT05364476,Development and Exploration of the Effectiveness and Feasbility of a Digital Intervention for Type 2 Diabetes Mellitus,Not applicable,Completed,True,False,0.52187175,31,MiniLM
+NCT05364723,Place of Glycation in Diabetic Retinopathy,Not specified,Not yet recruiting,False,False,0.5189959,32,MiniLM
+NCT05341388,The Effect of SGLT2 Inhibitors on Cognitive Functions and BDNF Levels in Patients With Type 2 Diabetes,Not specified,Terminated,True,False,0.5183424,33,MiniLM
+NCT05362071,Remotely Supervised Exercise Program in Individuals With Type 2 Diabetes,Not applicable,Recruiting,True,False,0.51686394,34,MiniLM
+NCT05347862,Remote and Intensive Program for Physical Activity Promotion for People With Type 2 Diabetes (The PRACTICE Trial),Not applicable,Not yet recruiting,True,True,0.51311576,35,MiniLM
+NCT05352022,Lowering Food Insecurity and Improving Diabetes With Financial Incentives,Not applicable,Recruiting,True,False,0.51299113,36,MiniLM
+NCT05322213,THC Effects on Glucose in Type 2 Diabetes,Phase 1,Not yet recruiting,True,True,0.51089454,37,MiniLM
+NCT05314725,Treatment With SGLT-2 Inhibitor for Postoperative Hyperglycemia in Acute Abdominal Surgery - a Randomized Trial,Phase 2,Not yet recruiting,False,False,0.509362,38,MiniLM
+NCT05359341,Which is Better to Start With DPP-4 Inhibitors or SGLT-2 Inhibitors in Egyptian Diabetic Patients?,Not applicable,Completed,True,False,0.50696886,39,MiniLM
+NCT05359432,Comparison of Empaglifozin and Vildagliptin in Type 2 Diabetes Mellitus,Phase 4,Completed,True,True,0.5063319,40,MiniLM
+NCT05374291,The RENAL LIFECYCLE Trial: A RCT to Assess the Effect of Dapagliflozin on Renal and Cardiovascular Outcomes in Patients With Severe CKD,Phase 3,Enrolling by invitation,False,False,0.5047882,41,MiniLM
+NCT05358171,"Ultra-processed Food Consumption, Gut Microbiota, and Glucose Homeostasis",Not applicable,Recruiting,False,False,0.5045254,42,MiniLM
+NCT05368454,Evaluation of a Digital Diabetes Self-Management Education and Support Program,Not applicable,"Active, not recruiting",True,True,0.5039964,43,MiniLM
+NCT05352815,"A Research Study to See How Well the New Weekly Medicine IcoSema, Which is a Combination of Insulin Icodec and Semaglutide, Controls Blood Sugar Level in People With Type 2 Diabetes Compared to Weekly Insulin Icodec",Phase 3,"Active, not recruiting",True,False,0.5033221,44,MiniLM
+NCT05360056,Continuous Glucose Monitoring Following Hospital Discharge,Not applicable,Recruiting,True,True,0.5030632,45,MiniLM
+NCT05337098,Non-Nutritive Sweetener Consumption and Glucose Homeostasis in Older Adults With Prediabetes,Not applicable,Recruiting,False,False,0.5029564,46,MiniLM
+NCT05372666,Glycaemic Index of Fibre-rich Flours in Healthy Volunteers,Not applicable,Completed,False,False,0.4988951,47,MiniLM
+NCT05336032,Ethnic Variability in Glycemic and Hunger Satiety Response to Rice in Overweight Adults,Not applicable,Recruiting,False,False,0.4984883,48,MiniLM
+NCT05333835,A Trial Comparing the Efficacy and Safety of HR17031 Injection to INS068 Injection and to SHR20004 Injection in Patients With Type 2 Diabetes,Phase 2,"Active, not recruiting",True,True,0.49767494,49,MiniLM
+NCT05346250,Long-term Effect of Moderate and Vigorous Exercise on Incident Diabetes in Obese Subjects,Not specified,Completed,True,True,0.49607623,50,MiniLM
