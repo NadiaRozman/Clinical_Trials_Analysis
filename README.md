@@ -1,142 +1,232 @@
 # Clinical Trial Registry Analysis: Feasibility and Recruitment
 
-When assessing an investigator site for a clinical trial, knowing how many patients have a particular condition is only part of the answer. Protocol eligibility, competing studies, patient willingness, recruitment timelines and site capacity all affect how many of those patients can be enrolled.
+## Background and objective
 
-Having worked at investigator sites, I wanted to explore how public registry data could help with the initial feasibility assessment. I also wanted to apply the data analysis and machine learning skills I learnt during my data science bootcamp to a problem within my own field.
+One of the challenges in clinical trial feasibility is determining whether a proposed study can recruit the required number of eligible participants within the planned recruitment period. Understanding the existing trial landscape is an important part of this assessment, particularly when other studies may be recruiting from the same patient population.
 
-This project examines the trial landscape, investigates ways of finding related studies, and tests whether registry characteristics can distinguish completed studies from those with other recorded statuses.
+Having worked at investigator sites, I wanted to explore how publicly available clinical trial registry data could inform the early stages of feasibility and recruitment planning. I was interested in understanding where clinical research was taking place, identifying potentially competing studies, and examining the recruitment requirements of comparable protocols.
 
-## Data and scope
+Through this project, I applied the data analysis, SQL and machine learning skills I learnt during my data science bootcamp to a practical question within clinical research.
 
-I used the [chemNLP/clinical-trials-v2 dataset](https://huggingface.co/datasets/chemNLP/clinical-trials-v2), derived from ClinicalTrials.gov, and extracted the first 5,000 XML records from a pinned dataset revision. All 5,000 records have a source snapshot dated **20 September 2023**.
+## Data source and scope
 
-The revised extraction retains the original enrolment and date attributes and stores trial-country, trial-condition and facility information in separate tables. All 5,000 NCT IDs are unique. The sampled records include 5,738 trial-country pairs, 9,425 trial-condition pairs and 18,310 facility entries.
+I analysed 5,000 clinical trial records from the [chemNLP/clinical-trials-v2 dataset](https://huggingface.co/datasets/chemNLP/clinical-trials-v2), derived from ClinicalTrials.gov.
 
-This is an archived convenience sample, not a random selection from the registry or a description of today's trial landscape. In particular, 3,289 studies (65.8%) had a recorded start year of 2022. This sampling concentration affects how the distribution of trial statuses should be interpreted.
+The extracted dataset contains:
+
+- 5,000 unique clinical trial records
+- 5,738 trial-country entries
+- 9,425 trial-condition entries
+- 18,310 registered facility entries
+
+All records originate from a registry snapshot dated 20 September 2023. As the dataset is an archived sample rather than a representative selection of the entire registry, the findings describe the studies included in this analysis and should not be interpreted as the current global clinical trial landscape.
 
 ## Findings
 
-### 1. Research activity and potential competition for patients
+### 1. Understanding ongoing and upcoming clinical research activity
 
-![Most frequently recorded registry statuses](figures/registry_status.png)
+![Distribution of clinical trial recruitment statuses](figures/registry_status.png)
 
-A total of 3,121 studies (62.4%) were recorded as recruiting or not yet recruiting. Among the 600 records specifically labelled Phase 2 or Phase 3, 445 (74.2%) were in those two recruitment statuses.
+Of the 5,000 studies reviewed, 2,386 were recorded as recruiting and another 735 were not yet recruiting.
 
-Phase 1 had a larger proportion of studies recorded as completed, although many Phase 2 and Phase 3 studies were still ongoing at the time of the registry snapshot. A comparison of the observed statuses cannot establish that one phase is more likely to complete.
+This distinction is relevant when assessing potential recruitment competition. Studies already recruiting may be approaching eligible patients, while studies that have not yet started recruitment could compete for the same patient population in the future.
 
-I would use a recruiting or not-yet-recruiting status as an initial filter for potential competition. Two studies in the same therapeutic area may not target the same eligible patients or recruit in the same location at the same time. The aggregate counts therefore need to be narrowed to the intended protocol before they become useful in feasibility.
+Among the 646 studies classified as Phase 2, Phase 2/3 or Phase 3, 483 were recruiting or not yet recruiting. For a proposed study within a similar phase, these records provide a starting point for identifying potentially competing trials.
 
-### 2. Enrolment figures require context
+However, recruitment status alone is insufficient. Two studies investigating the same condition may have different eligibility requirements, interventions and recruitment periods. Their potential competition depends on whether they are targeting overlapping patient populations in the same geographical area.
 
-Across 4,925 positive recorded enrolment figures, the median was 78 and the mean was around 3,479. The largest value, 5,341,584, belonged to an observational study.
+The distribution of study start years also showed that most records in the sample originated from 2022. This helped explain why a considerable proportion of studies were still ongoing at the time of the registry snapshot.
 
-The revised parser distinguishes anticipated from actual enrolment:
+### 2. Geographical distribution of clinical research activity
 
-| Study type | Enrolment type | Positive records | Median |
-|---|---|---:|---:|
-| Interventional | Anticipated | 2,553 | 70 |
-| Interventional | Actual | 1,132 | 51 |
-| Observational | Anticipated | 723 | 150 |
-| Observational | Actual | 348 | 106 |
+![Clinical trial activity by country](figures/country_activity.png)
 
-![Positive enrolment figures by recorded enrolment type](figures/enrollment_distribution.png)
+The United States and China accounted for the highest numbers of registered studies within the sample, followed by Turkey, France and Egypt.
 
-The anticipated and actual figures represent different groups of studies, not paired recruitment targets and achievements. The difference between the interventional medians cannot be interpreted as a recruitment shortfall.
-
-For site-level recruitment planning, I would use historical screening and enrolment rates from comparable protocols, taking into account the number of active sites, patient eligibility and recruitment duration.
-
-### 3. A more focused feasibility question
-
-I used an illustrative Phase 2/3 interventional trial in type 2 diabetes in Malaysia to see how the broad registry landscape could be narrowed down.
-
-An initial search using a small number of condition phrases identified 43 trials. Reviewing the structured condition labels revealed other variants, such as "Diabetes Mellitus, Type 2" and "Type2Diabetes". A broader explicit alias search found 98 records.
-
-| Search stage | Unique studies remaining |
+| Country | Registered studies in the sample |
 |---|---:|
-| Expanded type 2 diabetes condition aliases | 98 |
-| Interventional studies | 80 |
+| United States | 1,319 |
+| China | 582 |
+| Turkey | 326 |
+| France | 310 |
+| Egypt | 221 |
+| Malaysia | 23 |
+
+Understanding geographical research activity can help identify countries and institutions with exposure to clinical research. It can also provide an initial indication of where competing studies may be concentrated.
+
+From a feasibility perspective, a country with extensive research activity may have experienced investigators and established clinical research infrastructure. At the same time, it may face greater competition for eligible participants and investigator resources.
+
+Malaysia was represented by 23 studies and 59 registered facility entries. However, 32 of these facility entries did not specify an individual recruitment status.
+
+This is an important consideration in multicentre trials. A study may be recruiting globally while an individual investigator site is still awaiting activation or has already completed recruitment.
+
+Therefore, registered facility information can help identify institutions for further investigation, but local recruitment activity and site capacity would still need to be confirmed.
+
+### 3. Understanding recruitment requirements across studies
+
+![Distribution of recorded clinical trial enrolment](figures/enrollment_distribution.png)
+
+The enrolment requirements varied considerably across the studies analysed.
+
+The largest recorded enrolment exceeded five million participants and belonged to an observational study. In comparison, interventional studies generally involved substantially smaller participant populations.
+
+Among interventional studies, the median anticipated enrolment was 70 participants, while the median recorded actual enrolment was 51 participants.
+
+These figures represent different groups of studies rather than matched recruitment targets and outcomes. As such, the lower actual enrolment figure cannot be interpreted as a recruitment shortfall.
+
+The findings demonstrate why enrolment benchmarks should distinguish between study designs and comparable protocols.
+
+For example, an observational study collecting routine healthcare information may have very different recruitment requirements from an interventional Phase 3 study involving treatment administration, laboratory assessments and scheduled follow-up visits.
+
+When assessing a proposed trial, I would consider the planned enrolment of comparable studies alongside:
+
+- The number of participating investigator sites
+- The characteristics of the eligible patient population
+- Protocol inclusion and exclusion criteria
+- The planned recruitment period
+- Existing competing studies
+
+Study-level enrolment figures can provide context for the scale of recruitment, although historical site-level screening and enrolment information would be needed to establish realistic recruitment targets for individual sites.
+
+### 4. Case study: Identifying potentially competing clinical trials
+
+To explore how registry information could be applied to a more focused feasibility assessment, I used an illustrative Phase 2/3 interventional study in type 2 diabetes in Malaysia.
+
+Type 2 diabetes was selected as an example to demonstrate the search process. The same approach can be adapted to other therapeutic indications, study phases and geographical locations.
+
+An initial search identified 43 diabetes-related studies. However, further examination revealed variations in how the condition was recorded, including "Diabetes Mellitus, Type 2" and "Type2Diabetes".
+
+Expanding the search to accommodate these variations identified 98 studies.
+
+I subsequently narrowed the search using criteria relevant to the proposed study.
+
+| Feasibility search criteria | Studies remaining |
+|---|---:|
+| Type 2 diabetes-related condition | 98 |
+| Interventional study | 80 |
 | Phase 2, Phase 2/3 or Phase 3 | 10 |
 | Recruiting or not yet recruiting | 5 |
 | Listed in Malaysia | 0 |
 
-Before applying the Malaysia filter, the five candidate records were listed in China (three), Australia (one) and Egypt (one). All had anticipated enrolment figures. The titles also indicated different study questions, including renal decline and diabetic neuropathy, reinforcing the need to read the individual protocols.
+Before applying the geographical filter, five studies remained. Three were listed in China, one in Australia and one in Egypt.
 
-The zero result is specific to this small archived sample. It does not indicate that there are no competing diabetes trials in Malaysia.
+Further examination of these records revealed differences in their clinical objectives and intended patient populations.
 
-Across the entire sample, Malaysia was listed in 23 studies, with 59 facility entries. Of these entries, 32 did not specify a facility-level status. Trial-level recruitment status alone is therefore insufficient to determine whether a particular local site is recruiting.
+For example:
 
-The search can be reproduced in both Python and SQL using the same condition aliases, phases, recruitment statuses and target country.
+- A study in China investigated treatment in patients with inadequate glycaemic control despite metformin monotherapy, with an anticipated enrolment of 546 participants.
+- A study in Australia investigated the use of SGLT2 inhibitors to prevent renal decline in patients with type 2 diabetes, with an anticipated enrolment of 994 participants.
+- A study in Egypt focused specifically on patients with diabetic neuropathy, with an anticipated enrolment of 60 participants.
 
-### 4. Can study text help find clinically related trials?
+Although these studies involved the same underlying condition, their clinical objectives and intended patient populations differed. They would require further protocol review before being considered directly competing studies.
 
-I compared traditional TF-IDF retrieval against MiniLM sentence embeddings using 4,980 usable trial summaries. The expanded structured condition matches served as a limited reference set.
+None of the five candidate studies listed Malaysia within the archived sample. This does not establish that Malaysia has no competing diabetes trials or that recruitment would necessarily be favourable.
 
-| Retrieval method | Matching reference records in top 10 | In top 20 | In top 50 |
-|---|---:|---:|---:|
-| TF-IDF | 9 | 12 | 30 |
-| MiniLM | 8 | 16 | 36 |
+The exercise demonstrates how a broad registry search can be narrowed to a manageable list of studies for clinical review. It also highlights the importance of defining the proposed protocol before interpreting the extent of recruitment competition.
 
-Interestingly, only five of the top 20 records overlapped between the two methods. MiniLM recovered more reference records at the larger search depth, while TF-IDF performed slightly better among the first ten.
+The complete list of candidate studies is available in the [feasibility search results](outputs/feasibility_global_candidates.csv).
 
-The condition labels are not a clinician-validated relevance set, and matching a diagnosis is not equivalent to matching a protocol. I would use the two approaches to surface records for review, then check their indications, eligibility requirements, interventions and locations.
+### 5. Improving the identification of clinically related studies
 
-I also explored clustering and a separate text-based status classifier in the [NLP notebook](notebooks/02_nlp_text_analytics.ipynb). The clustering showed limited separation, while the text classifier did not outperform a majority-class baseline on accuracy. I have not interpreted sentiment labels or general-purpose named entities as measures of recruitment feasibility.
+The condition search highlighted another consideration: clinical studies do not always use consistent terminology when describing diseases and interventions.
 
-### 5. Machine learning: recorded status, not future trial completion
+Relying solely on a narrow keyword search could result in potentially relevant studies being overlooked.
 
-I compared statistical and tree-based classifiers to determine whether structured registry fields could distinguish the 1,301 records labelled Completed from the other 3,699 records. The latter include trials that were still recruiting, not only discontinued studies.
+I therefore explored two text-based search approaches to identify related studies from their titles and descriptions:
 
-An important finding was that all 1,301 completed records had an enrolment type of Actual, while none of the anticipated-enrolment records was completed. A model using enrolment type could learn a feature closely associated with an already-recorded status, without helping to assess a trial before recruitment. I excluded enrolment type from the models.
+- TF-IDF, which identifies similarities based on words and phrases.
+- MiniLM sentence embeddings, which identify similarities in the meaning of study descriptions.
 
-Using a stratified test set of 1,000 records (260 completed):
+![Comparison of study retrieval methods](figures/nlp_retrieval.png)
 
-| Model | Accuracy | Completed recall | Completed F1 | ROC-AUC |
-|---|---:|---:|---:|---:|
-| Majority class | 74.0% | 0.0% | 0.000 | 0.500 |
-| Logistic regression | 56.5% | 73.5% | 0.468 | 0.647 |
-| Random forest | 63.7% | 55.0% | 0.441 | 0.660 |
-| XGBoost, baseline | 75.0% | 8.8% | 0.155 | 0.700 |
-| XGBoost, tuned | 63.6% | 66.5% | 0.487 | 0.708 |
+Interestingly, only five studies appeared in both methods' first 20 search results.
 
-![Model accuracy compared with completed-class recall and F1](figures/structured_model_comparison.png)
+The meaning-based search identified more records from the expanded diabetes condition list among its first 50 results, although neither approach retrieved all relevant condition-matched records.
 
-Baseline XGBoost correctly identified only 23 of the 260 completed records despite 75.0% accuracy. The tuned model identified 173 completed records but produced 277 false positives. Tuning for ROC-AUC improved discrimination at the expense of classification accuracy and precision.
+This suggests that different search approaches may bring different studies into an initial feasibility review.
 
-When the snapshot enrolment figure was removed from the tuned configuration, ROC-AUC fell from 0.7077 to 0.6451. Enrolment was also the strongest variable in the held-out permutation analysis.
+In practice, combining structured registry information with searches of study titles and descriptions could help identify additional studies that might otherwise be overlooked.
 
-These findings show that a model may depend on information that changes as a trial progresses. I would not use the classifier to forecast recruitment or decide whether a proposed study is feasible. A prospective model would require historical snapshots, a defined recruitment outcome, appropriate pre-recruitment features and validation over time.
+Clinical review would still be required to determine whether the studies have comparable eligibility requirements, interventions and potential recruitment populations.
 
-## Where the registry fits into a feasibility assessment
+## Additional exploratory analysis: Machine learning
 
-For an actual protocol, I would repeat a focused search on the current registry. I would then assess the overlapping eligible patient populations, recruitment periods and locations of the relevant studies. The resulting records could help identify potential competition and institutions with research experience.
+As an extension of the registry analysis, I investigated whether machine learning models could distinguish completed studies from those with other recorded statuses.
 
-A site assessment would still require local disease and eligible patient estimates, historical screening and recruitment performance, investigator and staffing capacity, site activation timelines and existing study commitments. Those are not available in this dataset.
+One particularly important observation was that all 1,301 completed studies had actual enrolment recorded, whereas none of the studies with anticipated enrolment was recorded as completed.
 
-## Notebooks
+This highlighted how registry information can change as a clinical trial progresses.
 
-| Notebook | Main question and methods |
+![Comparison of machine learning models](figures/structured_model_comparison.png)
+
+Although some models achieved higher overall classification accuracy, their ability to correctly identify completed studies varied considerably.
+
+Model performance also declined when recorded enrolment was removed from the analysis, suggesting that information associated with study progress contributed to the classification results.
+
+From a feasibility perspective, this raises an important consideration. Information available after a trial has commenced may be useful for understanding its progress, but it may not be available when planning a new study.
+
+The classification exercise therefore remains exploratory and should not be interpreted as a model for predicting recruitment success.
+
+The detailed model evaluation and methodological considerations are documented in the [machine learning notebook](notebooks/03_machine_learning_models.ipynb).
+
+## Relevance to clinical trial feasibility and recruitment
+
+The main contribution of this project is developing a structured and repeatable approach to reviewing a clinical trial landscape before conducting a detailed feasibility assessment.
+
+The findings demonstrate how registry information could support the following activities:
+
+| Feasibility activity | Application of registry data |
 |---|---|
-| [01 - Data acquisition and EDA](notebooks/01_data_acquisition_and_eda.ipynb) | XML extraction, data quality, phase, enrolment, geography and an illustrative feasibility search |
-| [02 - NLP and text analytics](notebooks/02_nlp_text_analytics.ipynb) | Finding related studies; TF-IDF, MiniLM, clustering and text classification |
-| [03 - Machine learning](notebooks/03_machine_learning_models.ipynb) | Classification of recorded status; baselines, preprocessing pipelines, cross-validation, XGBoost, sensitivity analysis and SHAP |
-| [04 - SQL analytics](notebooks/04_sql_analytics.ipynb) | Relational schema, joins, conditional aggregation, CTEs, window functions and parameterised feasibility queries |
-| [SQL query library](notebooks/04_sql_analytics.sql) | Read-only queries used directly in notebook 04 |
+| Trial landscape assessment | Identifying registered research activity by indication, study phase and recruitment status |
+| Competitive trial identification | Identifying studies that may recruit from overlapping patient populations |
+| Country feasibility | Examining geographical research activity and potentially competing studies |
+| Site identification | Identifying institutions associated with relevant clinical research for further assessment |
+| Recruitment planning | Understanding enrolment requirements across comparable protocols |
+| Risk identification | Recognising potential recruitment competition and gaps in available site-level information |
 
-The executed notebooks contain the outputs from the revised analysis. Selected result tables are in [outputs/](outputs/), and the pinned source and NCT ID fingerprint are recorded in [the source manifest](outputs/source_manifest.json).
+For an actual feasibility assessment, I would use an up-to-date registry search alongside protocol eligibility requirements, local epidemiological information, investigator experience, historical site performance and direct site feedback.
 
-### Reproduce the analysis
+These additional sources would help establish whether the recruitment opportunities identified through the registry are operationally achievable.
 
-The revised workflow was tested with Python 3.12 on CPU. From the repository root (or the extracted project folder):
+## Future analysis
+
+With access to more comprehensive and longitudinal clinical trial data, I would be interested in extending this project to investigate the following questions:
+
+- Which therapeutic areas face greater potential recruitment competition?
+- Which countries and institutions have established experience conducting comparable clinical trials?
+- How do restrictive eligibility criteria and protocol complexity influence recruitment performance?
+- Which studies achieve their original enrolment targets within the planned recruitment period, and what characteristics are associated with achieving those targets?
+- What factors contribute to premature study termination due to recruitment difficulties?
+
+These investigations would require additional information, including historical recruitment targets, actual enrolment, recruitment timelines, site-level screening data and documented reasons for study termination.
+
+## Project notebooks
+
+| Notebook | Description |
+|---|---|
+| [01 - Data Acquisition and Exploratory Data Analysis](notebooks/01_data_acquisition_and_eda.ipynb) | Investigation of clinical trial characteristics, recruitment status, geographical distribution, enrolment and potential recruitment competition |
+| [02 - NLP and Text Analytics](notebooks/02_nlp_text_analytics.ipynb) | Identification of related clinical trials using study descriptions and text retrieval methods |
+| [03 - Machine Learning Models](notebooks/03_machine_learning_models.ipynb) | Exploratory classification of recorded study status, model evaluation and interpretation |
+| [04 - SQL Analytics](notebooks/04_sql_analytics.ipynb) | Relational database analysis and repeatable feasibility queries |
+| [SQL Query Library](notebooks/04_sql_analytics.sql) | SQL queries for investigating trial characteristics, geographical activity and potentially competing studies |
+
+Selected analytical results are available in the [outputs](outputs/) directory, while the study figures are available in the [figures](figures/) directory.
+
+The source dataset revision and extraction details are recorded in the [source manifest](outputs/source_manifest.json).
+
+### Reproducing the analysis
+
+The workflow was tested using Python 3.12 on CPU.
+
+Install the required dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-For a CPU-only PyTorch installation, you can first install the matching CPU wheel using the PyTorch CPU package index. Open the notebooks in Jupyter (e.g. after installing JupyterLab) and run them in order from the repository root or notebooks directory.
+Run the notebooks sequentially. Notebook 01 retrieves and processes the pinned source dataset used by the subsequent notebooks. Notebook 02 downloads the MiniLM model for semantic retrieval, while Notebook 04 creates the local SQLite database.
 
-Notebook 01 retrieves and verifies the pinned source shard, creates the processed CSV tables and sets the manifest used by the remaining notebooks. The first semantic run of notebook 02 downloads the pinned MiniLM model. Set `RUN_SEMANTIC = False` if you only want to run the lexical baseline; MiniLM results will then be omitted. Notebook 04 creates the local SQLite database.
-
-Generated raw data, processed data, embeddings and the SQLite database are kept in `data/` and are excluded from version control.
+Generated raw data, processed datasets, embeddings and the SQLite database are excluded from version control.
 
 ---
 
