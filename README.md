@@ -22,7 +22,7 @@ This is an archived convenience sample, not a random selection from the registry
 
 A total of 3,121 studies (62.4%) were recorded as recruiting or not yet recruiting. Among the 600 records specifically labelled Phase 2 or Phase 3, 445 (74.2%) were in those two recruitment statuses.
 
-Phase 1 had a larger proportion recorded as completed than Phase 2 or Phase 3, but many of the latter studies were still ongoing. A comparison of the observed statuses cannot establish that one phase is more likely to complete.
+Phase 1 had a larger proportion of studies recorded as completed, although many Phase 2 and Phase 3 studies were still ongoing at the time of the registry snapshot. A comparison of the observed statuses cannot establish that one phase is more likely to complete.
 
 I would use a recruiting or not-yet-recruiting status as an initial filter for potential competition. Two studies in the same therapeutic area may not target the same eligible patients or recruit in the same location at the same time. The aggregate counts therefore need to be narrowed to the intended protocol before they become useful in feasibility.
 
